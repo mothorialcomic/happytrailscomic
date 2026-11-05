@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 comic_git_engine
 .DS_Store
+build/
+
+mftp_zip_2026_11_03_18_19_39.zip
+mftp_zip_2026_11_03_18_23_01.zip
+mftp_zip_2026_11_05_11_53_54.zip

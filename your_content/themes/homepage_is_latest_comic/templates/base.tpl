@@ -43,9 +43,6 @@
 							<link rel="stylesheet"
 							      type="text/css"
 							      href="{{ base_dir }}/your_content/themes/{{ theme }}/css/stylesheet.css">
-								<link rel="stylesheet"
-								      type="text/css"
-								      href="{{ base_dir }}/your_content/themes/{{ theme }}/css/base.css">
 									<link rel="stylesheet"
 									      type="text/css"
 									      href="{{ base_dir }}/your_content/themes/{{ theme }}/css/{{ template_name }}.css">
@@ -58,20 +55,11 @@
     <link rel="icon"
 											      href="{{ base_dir }}/favicon.ico"
 											      type="image/x-icon"/>
-											<meta property="og:title"
-											      content="{{ comic_title }}"/>
-											<meta property="og:description"
-											      content="{{ comic_description }}"/>
-											<meta property="og:type"
-											      content="website"/>
-											<meta property="og:url"
-											      content="{{ comic_url }}/"/>
-											<meta property="og:image"
-											      content="{{ comic_url + '/your_content/images/preview_image.png' }}"/>
-											<meta property="og:image:width"
-											      content="200"/>
-											<meta property="og:image:height"
-											      content="200"/>
+    {%- for key, value in social_media.items() %}
+        {%- if not key.startswith('_') %}
+    <meta property="{{ key }}" content="{{ value }}"/>
+        {%- endif %}
+    {%- endfor %}
 											<meta name="viewport"
 											      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 												<meta name="theme-color"

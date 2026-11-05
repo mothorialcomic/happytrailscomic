@@ -140,6 +140,7 @@ a {
 }
 
 .comic-image {
+	width: auto;
 	max-width: 1020px;
 	border-radius: 25px;
 	border: 10px solid #FFFFED;
@@ -308,6 +309,7 @@ a.navigation-button-disabled {
 	background-color: #E0E7CD;  /* The color of the "blurb" box that contains post title, post date, tags, etc. */
 	width: 75%;  /* The maximum width of the blurb box. */
 	border-radius: 25px;
+	margin-bottom: 20px;
 	border: 10px solid #E0E7CD;
 	padding: 15px 15px 15px 15px;
 }

@@ -37,6 +37,18 @@
     white-space: nowrap;
 }
 
+.descriptionHeader {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.descriptionHeader .icon {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+
 #post-title {
 	font-family: "YeenfontRegular";
 	font-size: 32px;
