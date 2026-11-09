@@ -1,4 +1,4 @@
-name: Auto-build HTML files
+name: Build and deploy to DreamHost
 
 on:
   push:
@@ -6,13 +6,24 @@ on:
       - master
   schedule:
     - cron: '0 8 * * *'  # Runs at 8:00 AM UTC every day
+  workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   call-build-site:
     uses: comic-git/comic_git_engine/.github/workflows/build_site.yaml@master
+    with:
+      DEPLOY_TARGET: sftp
+      SFTP_HOST: ${{ vars.SFTP_HOST }}
+      SFTP_REMOTE_DIR: ${{ vars.SFTP_REMOTE_DIR }}
+      SFTP_CLEAN: false
+      SFTP_EXCLUDE_PATHS: |
+        .htaccess
+        .well-known
+        .dh-diag
+    secrets:
+      SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+      SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
